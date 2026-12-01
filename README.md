@@ -11,7 +11,7 @@ forked from [steve600/PrismMahAppsSample] (https://github.com/steve600/PrismMahA
 ```
 
 ## Update
-Update Ϊ.NET Framework 4.8
+Update .NET Framework 4.5.2
 
 Update NuGet-Packages
 - Prism 6.3.0
