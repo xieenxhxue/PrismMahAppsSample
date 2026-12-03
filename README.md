@@ -13,7 +13,9 @@ forked from [steve600/PrismMahAppsSample] (https://github.com/steve600/PrismMahA
 ## Update
 Update .NET Framework 4.5.2
 ### branch prism6
+
 git branch prism6
+
 Update NuGet-Packages
 - Prism 6.3.0
 - Unity 4.0.1
@@ -22,7 +24,6 @@ Update NuGet-Packages
 - XAMLMarkupExtensions 2.1.3
 - MahApp.Metro 1.2.4
 - MahApps.Metro.Resources 0.6.1
-
 
 Update  
 ```
@@ -36,7 +37,9 @@ xmlns:lex="https://github.com/XAMLMarkupExtensions/WPFLocalizationExtension"
 ```
 
 ### branch prism7
+
 git branch prism7
+
 Add NuGet-Packages
 - System.ValueTuple 4.5.0
 - System.Threading.Tasks.Extensions 4.5.2
