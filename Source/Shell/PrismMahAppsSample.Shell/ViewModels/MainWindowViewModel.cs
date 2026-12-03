@@ -1,4 +1,4 @@
-﻿using Microsoft.Practices.Unity;
+﻿using Unity;
 using Prism.Events;
 using Prism.Logging;
 using Prism.Regions;
@@ -20,6 +20,11 @@ namespace PrismMahAppsSample.Shell.ViewModels
             EventAggregator.GetEvent<StatusBarMessageUpdateEvent>().Subscribe(OnStatusBarMessageUpdateEvent);
 
             Container.Resolve<ILoggerFacade>().Log("MainViewModel created", Category.Info, Priority.None);
+
+            RegionManager.RequestNavigate(RegionNames.LeftWindowCommandsRegion, "HomeTiles");
+            RegionManager.RequestNavigate(RegionNames.FlyoutRegion, "ShellSettingsFlyout");
+            RegionManager.RequestNavigate(RegionNames.RightWindowCommandsRegion, "RightTitlebarCommands");
+
         }
 
         #region Event-Handler

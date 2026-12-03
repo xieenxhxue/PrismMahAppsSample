@@ -1,5 +1,5 @@
 ﻿using MahApps.Metro.Controls;
-using Microsoft.Practices.Unity;
+using Unity;
 using PrismMahAppsSample.Infrastructure.Constants;
 using PrismMahAppsSample.Infrastructure.Interfaces;
 using System;

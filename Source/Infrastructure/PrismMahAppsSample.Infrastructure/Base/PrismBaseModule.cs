@@ -1,6 +1,7 @@
-﻿using Microsoft.Practices.Unity;
+﻿using Unity;
 using Prism.Modularity;
 using Prism.Regions;
+using Prism.Ioc;
 
 namespace PrismMahAppsSample.Infrastructure.Base
 {
@@ -16,7 +17,7 @@ namespace PrismMahAppsSample.Infrastructure.Base
         /// <param name="regionViewRegistry">The region view registry.</param>
         public PrismBaseModule(IUnityContainer unityContainer, IRegionManager regionManager)
         {
-            UnityContainer = unityContainer;
+            Container = unityContainer;
             RegionManager = regionManager;
         }
 
@@ -32,6 +33,16 @@ namespace PrismMahAppsSample.Infrastructure.Base
 
         }
 
+        public virtual void RegisterTypes(IContainerRegistry containerRegistry)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public virtual  void OnInitialized(IContainerProvider containerProvider)
+        {
+            throw new System.NotImplementedException();
+        }
+
         #endregion Interface IModule
 
         #region Properties
@@ -39,7 +50,7 @@ namespace PrismMahAppsSample.Infrastructure.Base
         /// <summary>
         /// The Unity container
         /// </summary>
-        public IUnityContainer UnityContainer { get; private set; }
+        public IUnityContainer Container { get; private set; }
 
         /// <summary>
         /// The region manager

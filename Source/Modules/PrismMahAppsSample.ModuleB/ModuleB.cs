@@ -1,8 +1,10 @@
-﻿using Microsoft.Practices.Unity;
+﻿using MahApps.Metro.Controls;
+using Prism.Ioc;
 using Prism.Regions;
 using PrismMahAppsSample.Infrastructure.Base;
 using PrismMahAppsSample.Infrastructure.Constants;
 using PrismMahAppsSample.ModuleB.Views;
+using Unity;
 
 namespace PrismMahAppsSample.ModuleB
 {
@@ -16,14 +18,32 @@ namespace PrismMahAppsSample.ModuleB
         public ModuleB(IUnityContainer unityContainer, IRegionManager regionManager) :
             base(unityContainer, regionManager)
         {
+            //// Titlebar
+            //regionManager.RegisterViewWithRegion(RegionNames.LeftWindowCommandsRegion, typeof(LeftTitlebarCommands));
+
+            //// Flyouts
+            //regionManager.RegisterViewWithRegion(RegionNames.FlyoutRegion, typeof(C1Flyout));
+
+            //// Tiles
+            //regionManager.RegisterViewWithRegion(RegionNames.MainRegion, typeof(HomeTiles));
+        }
+
+        public override void OnInitialized(IContainerProvider containerProvider)
+        {
             // Titlebar
-            regionManager.RegisterViewWithRegion(RegionNames.LeftWindowCommandsRegion, typeof(LeftTitlebarCommands));
+            RegionManager.RegisterViewWithRegion(RegionNames.LeftWindowCommandsRegion, typeof(LeftTitlebarCommands));
 
             // Flyouts
-            regionManager.RegisterViewWithRegion(RegionNames.FlyoutRegion, typeof(C1Flyout));
+            RegionManager.RegisterViewWithRegion(RegionNames.FlyoutRegion, typeof(C1Flyout));
 
             // Tiles
-            regionManager.RegisterViewWithRegion(RegionNames.MainRegion, typeof(HomeTiles));
+            RegionManager.RegisterViewWithRegion(RegionNames.MainRegion, typeof(HomeTiles));
+
+
+        }
+        public override void RegisterTypes(IContainerRegistry containerRegistry)
+        {
+
         }
     }
 }

@@ -16,9 +16,9 @@
 //===================================================================================
 using System.ComponentModel;
 using System.Windows;
-using Microsoft.Practices.ServiceLocation;
 using System;
 using Prism.Regions;
+using CommonServiceLocator;
 
 namespace PrismMahAppsSample.Infrastructure.Behaviors
 {
