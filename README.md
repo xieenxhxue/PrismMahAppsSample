@@ -162,7 +162,7 @@ to
 
 ## master branch
 ### update prism8
-
+Update .NET Framework 4.8.0
 1.Add NuGet-Packages
 
 - Microsoft.Xaml.Behaviors.Wpf.1.1.161
