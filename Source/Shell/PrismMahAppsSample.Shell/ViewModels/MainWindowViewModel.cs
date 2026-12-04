@@ -1,14 +1,14 @@
-﻿using Unity;
+﻿using Prism.Commands;
 using Prism.Events;
-using Prism.Logging;
+using Prism.Ioc;
 using Prism.Regions;
 using PrismMahAppsSample.Infrastructure.Base;
 using PrismMahAppsSample.Infrastructure.Constants;
 using PrismMahAppsSample.Infrastructure.Events;
 using PrismMahAppsSample.Infrastructure.Interfaces;
 using PrismMahAppsSample.Shell.Views;
-using Prism.Commands;
 using System.Windows.Input;
+using Unity;
 
 namespace PrismMahAppsSample.Shell.ViewModels
 {
@@ -27,7 +27,7 @@ namespace PrismMahAppsSample.Shell.ViewModels
             // Register to events
             EventAggregator.GetEvent<StatusBarMessageUpdateEvent>().Subscribe(OnStatusBarMessageUpdateEvent);
 
-            Container.Resolve<ILoggerFacade>().Log("MainViewModel created", Category.Info, Priority.None);
+            //Container.Resolve<ILoggerFacade>().Log("MainViewModel created", Category.Info, Priority.None);
 
             // Add right windows commands
             RegionManager.RegisterViewWithRegion(RegionNames.RightWindowCommandsRegion, typeof(RightTitlebarCommands));
@@ -35,7 +35,6 @@ namespace PrismMahAppsSample.Shell.ViewModels
             RegionManager.RegisterViewWithRegion(RegionNames.FlyoutRegion, typeof(ShellSettingsFlyout));
             // Add tiles to MainRegion
             RegionManager.RegisterViewWithRegion(RegionNames.MainRegion, typeof(HomeTiles));
-
         }
 
         #region Event-Handler

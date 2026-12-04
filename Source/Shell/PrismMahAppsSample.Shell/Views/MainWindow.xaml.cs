@@ -1,5 +1,4 @@
-﻿using MahApps.Metro.Controls;
-using Prism.Regions;
+﻿using Prism.Regions;
 using PrismMahAppsSample.Infrastructure.Constants;
 using System.Windows;
 

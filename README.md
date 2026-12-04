@@ -11,7 +11,7 @@ forked from [steve600/PrismMahAppsSample] (https://github.com/steve600/PrismMahA
 ```
 
 ## Update
-Update .NET Framework 4.8
+Update .NET Framework 4.5.2
 ### branch prism6
 git branch prism6
 Update NuGet-Packages
@@ -131,7 +131,7 @@ to
 
 
 ``` App.xaml
-<Application x:Class="PrismMahAppsSample.App"
+<prism:PrismApplication x:Class="PrismMahAppsSample.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:prism="http://prismlibrary.com/"
@@ -156,30 +156,55 @@ to
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
-</Application>
+</prism:PrismApplication>
 
 ```
 
-Add NuGet-Packages
+## master branch
+### update prism8
 
-- ControlzEx 4.4.0
-- Microsoft.Xaml.Behaviors.Wpf.1.1.135
-- MahApps.Metro.IconPacks.Modern 5.1.0
-- Unity.Abstractions 5.11.1
-- Unity.Container 5.11.1
+1.Add NuGet-Packages
 
-Update NuGet-Packages
-- MahApps.Metro 2.4.10
+- Microsoft.Xaml.Behaviors.Wpf.1.1.161
+- MahApps.Metro.IconPacks.Core  6.2.1
+- MahApps.Metro.IconPacks.Modern 6.2.1
+
+2.Update NuGet-Packages
+- Prism 8.1.97
 - CommonServiceLocator 2.0.7
 - Unity.Abstractions 5.11.10
 - Unity.Container 5.11.11
+- MahApps.Metro 2.4.11
+- MahApps.Metro.IconPacks.Core 6.2.1
+- MahApps.Metro.IconPacks.Modern 6.2.1
+- NLog 6.2.2
 
-remove NuGet-Packages
+3.remove NuGet-Packages
 - MahApps.Metro.Resources 0.6.1
+- System.Windows.Interactivity.dll
+- CommonServiceLocator
 
+4 update Prism to marjor 8
+```
+ContainerLocator.Current.Resolve<T>
+```
+to
+```
+ServiceLocator.Current.GetInstance<T>
+ContainerLocator.Container.Resolve<T>
+```
+```
+xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+```
+to
+```
+xmlns:i="http://schemas.microsoft.com/xaml/behaviors" 
+```
 
-``` App.xaml
-<Application x:Class="PrismMahAppsSample.App"
+5.update App.xaml MahApps.Metro 2.0.0
+
+``` 
+<prism:PrismApplication x:Class="PrismMahAppsSample.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:prism="http://prismlibrary.com/"
@@ -203,6 +228,127 @@ remove NuGet-Packages
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
-</Application>
+</prism:PrismApplication>
 
+```
+
+6.Microsoft.Xaml.Behaviors.Wpf replace of System.Windows.Interactivity.dll
+
+```
+<Window x:Class="PrismMahAppsSample.Shell.Views.MainWindow"
+xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity">
+ <Grid>
+        <Button Content="Execute Command" Height="30" VerticalAlignment="Top">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Click">
+                    <i:InvokeCommandAction Command="{Binding ExecuteCommand}"/>
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+        </Button>
+        <TextBox Text="{Binding StatusMessage}" Height="35" VerticalAlignment="Bottom"/>
+        <TextBox Height="35" Text="{Binding InputText,UpdateSourceTrigger=PropertyChanged}" >
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="TextChanged">
+                    <i:InvokeCommandAction 
+                    Command="{Binding TextChangedCommand}"/>
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+        </TextBox>
+    </Grid>
+</Window>
+```
+to
+```
+
+<Window x:Class="PrismMahAppsSample.Shell.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:local="clr-namespace:PrismMahAppsSample.Shell.Views"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Button Content="Execute Command" Height="30" VerticalAlignment="Top">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Click">
+                    <i:InvokeCommandAction Command="{Binding ExecuteCommand}"/>
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+        </Button>
+        <TextBox Text="{Binding StatusMessage}" Height="35" VerticalAlignment="Bottom"/>
+        <TextBox Height="35" Text="{Binding InputText,UpdateSourceTrigger=PropertyChanged}" >
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="TextChanged">
+                    <i:InvokeCommandAction 
+                    Command="{Binding TextChangedCommand}"/>
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+        </TextBox>
+    </Grid>
+</Window>
+```
+7.MahApps.Metro.IconPacks.Modern
+
+```
+<Window x:Class="PrismMahAppsSample.Shell.Views.MainWindow"
+xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+xmlns:iconPacks = "http://metro.mahapps.com/winfx/xaml/iconpacks"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+xmlns:i="http://schemas.microsoft.com/xaml/behaviors">
+ <Grid>
+ <iconPacks:Modern Kind="ArrowDropLeftFill" />
+ <iconPacks:Modern Kind="ArrowDropRightFill" />
+        <Button Content="Execute Command" Height="30" VerticalAlignment="Top">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Click">
+                    <i:InvokeCommandAction Command="{Binding ExecuteCommand}"/>
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+        </Button>
+        <TextBox Text="{Binding StatusMessage}" Height="35" VerticalAlignment="Bottom"/>
+        <TextBox Height="35" Text="{Binding InputText,UpdateSourceTrigger=PropertyChanged}" >
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="TextChanged">
+                    <i:InvokeCommandAction 
+                    Command="{Binding TextChangedCommand}"/>
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+        </TextBox>
+    </Grid>
+</Window>
+```
+
+8.WPFLocalizeExtension.3.0 
+
+```
+<Window x:Class="PrismMahAppsSample.Shell.Views.MainWindow"
+xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+xmlns:lex="https://github.com/XAMLMarkupExtensions/WPFLocalizationExtension"
+lex:LocalizeDictionary.DesignCulture="en-US"
+lex:ResxLocalizationProvider.DefaultAssembly="PrismMahAppsSample.Shell"
+lex:ResxLocalizationProvider.DefaultDictionary="Resources.Strings"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+xmlns:i="http://schemas.microsoft.com/xaml/behaviors">
+ <Grid>
+ <Button  Content="{lex:Loc T_ADD}"> Resx include   KEY T_ADD 
+  <Button x:Name="UpdateBtn"  Content="{lex:Loc}" >Resx include  KEY UPDATEBTN_CONTENT 
+  <Button  Content="{lex:Loc PrismMahAppsSample.Shell:Resources.Strings:T_ADD}">
+ </Grid>
+</Window>
+```
+
+```
+xmlns:lex="http://wpflocalizeextension.codeplex.com"
+```
+to
+```
+xmlns:lex="https://github.com/XAMLMarkupExtensions/WPFLocalizationExtension"
+```
+``` csharp
+ WPFLocalizeExtension.Engine.LocalizeDictionary.Instance.Culture = System.Globalization.CultureInfo.GetCultureInfo("zh-CN");
+ //Instance is ResxLocalizationProvider
 ```

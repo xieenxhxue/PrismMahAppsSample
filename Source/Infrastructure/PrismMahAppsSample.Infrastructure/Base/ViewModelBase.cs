@@ -1,7 +1,8 @@
-﻿using Unity;
-using Prism.Events;
+﻿using Prism.Events;
+using Prism.Ioc;
 using Prism.Mvvm;
 using Prism.Regions;
+using Unity;
 
 namespace PrismMahAppsSample.Infrastructure.Base
 {
@@ -9,9 +10,9 @@ namespace PrismMahAppsSample.Infrastructure.Base
     {
         public ViewModelBase()
         {
-            this.Container = CommonServiceLocator.ServiceLocator.Current.GetInstance<IUnityContainer>();
-            this.RegionManager = CommonServiceLocator.ServiceLocator.Current.GetInstance<IRegionManager>();
-            this.EventAggregator = CommonServiceLocator.ServiceLocator.Current.GetInstance<IEventAggregator>();
+            this.Container = ContainerLocator.Container.Resolve<IUnityContainer>();
+            this.RegionManager = ContainerLocator.Container.Resolve<IRegionManager>();
+            this.EventAggregator = ContainerLocator.Container.Resolve<IEventAggregator>();
         }
 
         #region Properties

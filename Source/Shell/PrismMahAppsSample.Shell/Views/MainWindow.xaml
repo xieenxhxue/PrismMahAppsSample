@@ -15,6 +15,7 @@
                    lex:ResxLocalizationProvider.DefaultAssembly="PrismMahAppsSample.Shell"
                    lex:ResxLocalizationProvider.DefaultDictionary="Resources"
                    prism:ViewModelLocator.AutoWireViewModel="True"
+                   Icon="/github.ico"
                    mc:Ignorable="d"
                    Title="MainWindow" Height="600" Width="800">
 

@@ -14,11 +14,11 @@
 // organization, product, domain name, email address, logo, person,
 // places, or events is intended or should be inferred.
 //===================================================================================
+using Prism.Ioc;
+using Prism.Regions;
+using System;
 using System.ComponentModel;
 using System.Windows;
-using CommonServiceLocator;
-using System;
-using Prism.Regions;
 
 namespace PrismMahAppsSample.Infrastructure.Behaviors
 {
@@ -122,7 +122,8 @@ namespace PrismMahAppsSample.Infrastructure.Behaviors
             // is to extend DelayedRegionCreationBehavior overriding the CreateRegion method and create an 
             // instance of it that will be in charge of registering the Region once a RegionManager is
             // set as an attached property in the Visual Tree.
-            IRegionManager regionManager = ServiceLocator.Current.GetInstance<IRegionManager>();
+            //ServiceLocator.Current.GetInstance<IRegionManager>
+            IRegionManager regionManager = Prism.Ioc.ContainerLocator.Container.Resolve<IRegionManager>();
 
             //fix bug
             if (regionManager != null && !regionManager.Regions.ContainsRegionWithName(regionName))
